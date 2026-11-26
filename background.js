@@ -20,16 +20,16 @@ function renderProgressIconImageData(size, utilization, color) {
 
   ctx.clearRect(0, 0, size, size);
 
-  // Subtle backdrop circle for contrast on light and dark browser toolbars.
+  // Warm charcoal backdrop circle for contrast on light and dark browser toolbars.
   ctx.beginPath();
   ctx.arc(center, center, radius, 0, Math.PI * 2);
-  ctx.fillStyle = '#0f172a';
+  ctx.fillStyle = '#1c1917';
   ctx.fill();
 
   // Base progress track.
   ctx.beginPath();
   ctx.arc(center, center, radius, 0, Math.PI * 2);
-  ctx.strokeStyle = 'rgba(255, 255, 255, 0.22)';
+  ctx.strokeStyle = 'rgba(250, 249, 245, 0.22)';
   ctx.lineWidth = lineWidth;
   ctx.stroke();
 
@@ -49,7 +49,7 @@ function renderProgressIconImageData(size, utilization, color) {
   // Crisp center indicator dot matching the status tier.
   ctx.beginPath();
   ctx.arc(center, center, Math.max(1.5, size * 0.14), 0, Math.PI * 2);
-  ctx.fillStyle = typeof utilization === 'number' ? color : '#6b7280';
+  ctx.fillStyle = typeof utilization === 'number' ? color : '#78716c';
   ctx.fill();
 
   return ctx.getImageData(0, 0, size, size);

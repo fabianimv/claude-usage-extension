@@ -419,7 +419,7 @@
    */
   function getStatusColor(utilization) {
     if (typeof utilization !== 'number' || !Number.isFinite(utilization)) {
-      return '#6b7280';
+      return '#78716c';
     }
     if (utilization >= 85) {
       return '#dc2626';
@@ -427,7 +427,7 @@
     if (utilization >= 65) {
       return '#d97706';
     }
-    return '#2563eb';
+    return '#d97757';
   }
 
   var ClaudeUsageParser = {

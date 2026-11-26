@@ -105,12 +105,14 @@
           return 'tier-amber';
         }
         if (
+          raw === '#d97757' ||
           raw === '#2563eb' ||
+          raw === 'claude' ||
           raw === 'blue' ||
           raw === 'ok' ||
           raw === 'normal'
         ) {
-          return 'tier-blue';
+          return 'tier-claude';
         }
       } catch (_err) {
         // Fall through to deterministic thresholds
@@ -119,7 +121,7 @@
 
     if (pct >= 85) return 'tier-red';
     if (pct >= 65) return 'tier-amber';
-    return 'tier-blue';
+    return 'tier-claude';
   }
 
   function applyProgressBar(barEl, progressEl, utilization) {
@@ -127,7 +129,7 @@
     const tierClass = getTierClass(pct);
 
     barEl.style.width = `${pct}%`;
-    barEl.classList.remove('tier-blue', 'tier-amber', 'tier-red');
+    barEl.classList.remove('tier-claude', 'tier-blue', 'tier-amber', 'tier-red');
     barEl.classList.add(tierClass);
 
     if (progressEl) {
@@ -396,6 +398,7 @@
     const countdown = past ? null : safeFormatCountdown(fiveHour.resetsAt);
 
     els.fiveHourCountdown.classList.remove(
+      'tier-claude',
       'tier-blue',
       'tier-amber',
       'tier-red'

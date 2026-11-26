@@ -16,8 +16,8 @@
 
   --track-bg: #ece8dd;
 
-  --tier-blue: #2563eb;
-  --tier-blue-bg: rgba(37, 99, 235, 0.11);
+  --tier-claude: #d97757;
+  --tier-claude-bg: rgba(217, 119, 87, 0.14);
   --tier-amber: #d97706;
   --tier-amber-bg: rgba(217, 119, 6, 0.12);
   --tier-red: #dc2626;
@@ -34,25 +34,25 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #141519;
-    --surface: #1c1e24;
-    --surface-subtle: #23262f;
-    --border: #2a2d37;
-    --border-strong: #393d4a;
+    --bg: #171513;
+    --surface: #201d1a;
+    --surface-subtle: #2a2622;
+    --border: #332e29;
+    --border-strong: #463f38;
 
     --text-primary: #f4f2ec;
-    --text-secondary: #a8a59c;
-    --text-muted: #76746c;
+    --text-secondary: #b0aba0;
+    --text-muted: #7e7970;
 
     --accent-bg: rgba(217, 119, 87, 0.18);
     --accent-text: #f09a7d;
     --accent-solid: #d97757;
     --accent-solid-hover: #e38667;
 
-    --track-bg: #2a2d38;
+    --track-bg: #2e2a25;
 
-    --tier-blue: #3b82f6;
-    --tier-blue-bg: rgba(59, 130, 246, 0.16);
+    --tier-claude: #e48465;
+    --tier-claude-bg: rgba(228, 132, 101, 0.18);
     --tier-amber: #f59e0b;
     --tier-amber-bg: rgba(245, 158, 11, 0.16);
     --tier-red: #ef4444;
@@ -179,7 +179,7 @@ button {
 }
 
 button:focus-visible {
-  outline: 2px solid var(--tier-blue);
+  outline: 2px solid var(--tier-claude);
   outline-offset: 2px;
 }
 
@@ -444,9 +444,9 @@ button:focus-visible {
   white-space: nowrap;
 }
 
-.countdown-pill.tier-blue {
-  background: var(--tier-blue-bg);
-  color: var(--tier-blue);
+.countdown-pill.tier-claude {
+  background: var(--tier-claude-bg);
+  color: var(--tier-claude);
 }
 
 .countdown-pill.tier-amber {
@@ -480,13 +480,13 @@ button:focus-visible {
   width: 0%;
   height: 100%;
   border-radius: var(--radius-pill);
-  background-color: var(--tier-blue);
+  background-color: var(--tier-claude);
   transition: width 360ms cubic-bezier(0.22, 1, 0.36, 1),
     background-color 220ms ease;
 }
 
-.progress-fill.tier-blue {
-  background-color: var(--tier-blue);
+.progress-fill.tier-claude {
+  background-color: var(--tier-claude);
 }
 
 .progress-fill.tier-amber {

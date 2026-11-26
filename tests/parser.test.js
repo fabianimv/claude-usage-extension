@@ -260,12 +260,12 @@ test('selectActiveOrganization prioritizes preferredUuid, then capabilities, the
 });
 
 test('getStatusColor returns expected hex colors across all thresholds', () => {
-  assert.equal(Parser.getStatusColor(null), '#6b7280');
-  assert.equal(Parser.getStatusColor(undefined), '#6b7280');
-  assert.equal(Parser.getStatusColor(Number.NaN), '#6b7280');
-  assert.equal(Parser.getStatusColor(0), '#2563eb');
-  assert.equal(Parser.getStatusColor(23.4), '#2563eb');
-  assert.equal(Parser.getStatusColor(64.9), '#2563eb');
+  assert.equal(Parser.getStatusColor(null), '#78716c');
+  assert.equal(Parser.getStatusColor(undefined), '#78716c');
+  assert.equal(Parser.getStatusColor(Number.NaN), '#78716c');
+  assert.equal(Parser.getStatusColor(0), '#d97757');
+  assert.equal(Parser.getStatusColor(23.4), '#d97757');
+  assert.equal(Parser.getStatusColor(64.9), '#d97757');
   assert.equal(Parser.getStatusColor(65), '#d97706');
   assert.equal(Parser.getStatusColor(84.9), '#d97706');
   assert.equal(Parser.getStatusColor(85), '#dc2626');
