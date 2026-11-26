@@ -265,11 +265,11 @@ test('getStatusColor returns expected hex colors across all thresholds', () => {
   assert.equal(Parser.getStatusColor(Number.NaN), '#78716c');
   assert.equal(Parser.getStatusColor(0), '#d97757');
   assert.equal(Parser.getStatusColor(23.4), '#d97757');
-  assert.equal(Parser.getStatusColor(64.9), '#d97757');
-  assert.equal(Parser.getStatusColor(65), '#d97706');
-  assert.equal(Parser.getStatusColor(84.9), '#d97706');
-  assert.equal(Parser.getStatusColor(85), '#dc2626');
-  assert.equal(Parser.getStatusColor(100), '#dc2626');
+  assert.equal(Parser.getStatusColor(79.9), '#d97757');
+  assert.equal(Parser.getStatusColor(80), '#e06a45');
+  assert.equal(Parser.getStatusColor(89.9), '#e06a45');
+  assert.equal(Parser.getStatusColor(90), '#e5484d');
+  assert.equal(Parser.getStatusColor(100), '#e5484d');
 });
 
 test('formatResetTime handles valid ISO timestamps, past dates, and DOM fallbackText', () => {

@@ -12,9 +12,9 @@ A lightweight, zero-dependency **Manifest V3 Chrome Extension** that monitors yo
 ## Features
 
 - **Live Toolbar Ring & Badge**: Draws a dynamic `OffscreenCanvas` progress ring on the extension icon and displays your **Current Session** utilization (`%`) with color-coded thresholds:
-  - **Claude Terracotta (`#d97757`, `< 65%`)**: Normal usage
-  - **Amber (`#d97706`, `65% – 84%`)**: Approaching limit
-  - **Red (`#dc2626`, `>= 85%`)**: Near or at limit
+  - **Claude Terracotta (`#d97757`, `< 80%`)**: Normal usage
+  - **Deep Orange (`#e06a45`, `80% – 89%`)**: Approaching limit
+  - **Red (`#e5484d`, `>= 90%`)**: Near or at limit
 - **Current Session Hero Card**: Shows exact utilization percentage, local reset time (`Resets at …`), a live countdown pill (`in 1h 16m`), and a stale-window indicator once the reset time has elapsed.
 - **Weekly & Model Limits**: Displays your 7-day rolling limit (`seven_day`) along with any active model- or feature-specific limits (such as Sonnet, Opus, or Cowork) when present on your plan.
 - **Weekly Usage by Product**: Compact breakdown across `Claude Code`, `Chats`, `Cowork`, and `Other` (`seven_day_breakdown`).

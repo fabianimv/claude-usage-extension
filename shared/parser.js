@@ -421,11 +421,11 @@
     if (typeof utilization !== 'number' || !Number.isFinite(utilization)) {
       return '#78716c';
     }
-    if (utilization >= 85) {
-      return '#dc2626';
+    if (utilization >= 90) {
+      return '#e5484d';
     }
-    if (utilization >= 65) {
-      return '#d97706';
+    if (utilization >= 80) {
+      return '#e06a45';
     }
     return '#d97757';
   }

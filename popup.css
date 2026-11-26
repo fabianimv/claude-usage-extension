@@ -18,10 +18,10 @@
 
   --tier-claude: #d97757;
   --tier-claude-bg: rgba(217, 119, 87, 0.14);
-  --tier-amber: #d97706;
-  --tier-amber-bg: rgba(217, 119, 6, 0.12);
-  --tier-red: #dc2626;
-  --tier-red-bg: rgba(220, 38, 38, 0.12);
+  --tier-amber: #e06a45;
+  --tier-amber-bg: rgba(224, 106, 69, 0.14);
+  --tier-red: #e5484d;
+  --tier-red-bg: rgba(229, 72, 77, 0.14);
 
   --warn-bg: #fef7e6;
   --warn-border: #f2d58a;
@@ -51,12 +51,12 @@
 
     --track-bg: #2e2a25;
 
-    --tier-claude: #e48465;
-    --tier-claude-bg: rgba(228, 132, 101, 0.18);
-    --tier-amber: #f59e0b;
-    --tier-amber-bg: rgba(245, 158, 11, 0.16);
-    --tier-red: #ef4444;
-    --tier-red-bg: rgba(239, 68, 68, 0.17);
+    --tier-claude: #d97757;
+    --tier-claude-bg: rgba(217, 119, 87, 0.18);
+    --tier-amber: #e06a45;
+    --tier-amber-bg: rgba(224, 106, 69, 0.18);
+    --tier-red: #e5484d;
+    --tier-red-bg: rgba(229, 72, 77, 0.18);
 
     --warn-bg: rgba(245, 158, 11, 0.12);
     --warn-border: rgba(245, 158, 11, 0.32);

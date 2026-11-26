@@ -89,6 +89,7 @@
       try {
         const raw = String(parser.getStatusColor(pct) || '').toLowerCase();
         if (
+          raw === '#e5484d' ||
           raw === '#dc2626' ||
           raw === 'red' ||
           raw === 'danger' ||
@@ -97,6 +98,7 @@
           return 'tier-red';
         }
         if (
+          raw === '#e06a45' ||
           raw === '#d97706' ||
           raw === 'amber' ||
           raw === 'yellow' ||
@@ -119,8 +121,8 @@
       }
     }
 
-    if (pct >= 85) return 'tier-red';
-    if (pct >= 65) return 'tier-amber';
+    if (pct >= 90) return 'tier-red';
+    if (pct >= 80) return 'tier-amber';
     return 'tier-claude';
   }
 

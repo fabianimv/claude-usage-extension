@@ -46,10 +46,21 @@ function renderProgressIconImageData(size, utilization, color) {
     ctx.stroke();
   }
 
-  // Crisp center indicator dot matching the status tier.
+  // Crisp center 4-point Claude spark matching the status tier.
+  var sparkColor = typeof utilization === 'number' ? color : '#78716c';
+  var sp = Math.max(2.2, size * 0.19);
+  var waist = sp * 0.32;
   ctx.beginPath();
-  ctx.arc(center, center, Math.max(1.5, size * 0.14), 0, Math.PI * 2);
-  ctx.fillStyle = typeof utilization === 'number' ? color : '#78716c';
+  ctx.moveTo(center, center - sp);
+  ctx.lineTo(center + waist, center - waist);
+  ctx.lineTo(center + sp, center);
+  ctx.lineTo(center + waist, center + waist);
+  ctx.lineTo(center, center + sp);
+  ctx.lineTo(center - waist, center + waist);
+  ctx.lineTo(center - sp, center);
+  ctx.lineTo(center - waist, center - waist);
+  ctx.closePath();
+  ctx.fillStyle = sparkColor;
   ctx.fill();
 
   return ctx.getImageData(0, 0, size, size);
