@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Claude Usage</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main class="popup-shell" id="app">
+      <header class="header">
+        <div class="brand">
+          <img
+            src="icons/icon32.png"
+            alt=""
+            class="brand-icon"
+            width="24"
+            height="24"
+          />
+          <div class="brand-text">
+            <div class="title-row">
+              <h1 class="app-title">Claude Usage</h1>
+              <span id="plan-pill" class="plan-pill" hidden></span>
+            </div>
+            <p id="org-subtitle" class="org-subtitle" hidden></p>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <button
+            type="button"
+            id="refresh-btn"
+            class="icon-btn"
+            aria-label="Refresh usage now"
+            title="Refresh usage"
+          >
+            <svg
+              class="refresh-icon"
+              width="15"
+              height="15"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.1"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M21 12a9 9 0 1 1-2.64-6.36" />
+              <polyline points="21 3 21 9 15 9" />
+            </svg>
+          </button>
+
+          <button
+            type="button"
+            id="open-usage-btn"
+            class="link-btn"
+            title="Open claude.ai/settings/usage"
+          >
+            <span>Open Usage</span>
+            <span aria-hidden="true">↗</span>
+          </button>
+        </div>
+      </header>
+
+      <section
+        id="warning-banner"
+        class="warning-banner"
+        role="status"
+        aria-live="polite"
+        hidden
+      >
+        <div class="warning-body">
+          <span class="warning-icon" aria-hidden="true">!</span>
+          <p id="warning-message" class="warning-message"></p>
+        </div>
+        <button
+          type="button"
+          id="warning-open-btn"
+          class="warning-action-btn"
+          hidden
+        >
+          Open claude.ai
+        </button>
+      </section>
+
+      <section id="empty-state" class="empty-state" hidden>
+        <div class="empty-badge" aria-hidden="true">
+          <svg
+            width="22"
+            height="22"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.9"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 7v5l3 2" />
+          </svg>
+        </div>
+        <h2 id="empty-title" class="empty-title">Sync your Claude session</h2>
+        <p id="empty-message" class="empty-message">
+          Open claude.ai in Chrome to sync your session and view live usage limits.
+        </p>
+        <button type="button" id="empty-open-btn" class="primary-btn">
+          Open claude.ai
+        </button>
+      </section>
+
+      <div id="usage-content" class="usage-content" hidden>
+        <section id="five-hour-card" class="card hero-card" hidden>
+          <div class="card-header">
+            <span class="card-label">Current session</span>
+            <span id="five-hour-countdown" class="countdown-pill" hidden></span>
+          </div>
+
+          <div class="hero-metric">
+            <span id="five-hour-pct" class="hero-pct">0%</span>
+            <span class="hero-unit">used</span>
+          </div>
+
+          <div
+            id="five-hour-progress"
+            class="progress-track progress-track-lg"
+            role="progressbar"
+            aria-label="Current session usage"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuenow="0"
+          >
+            <div id="five-hour-bar" class="progress-fill"></div>
+          </div>
+
+          <div class="card-meta">
+            <span id="five-hour-reset" class="reset-text"></span>
+            <span id="five-hour-stale" class="stale-note" hidden>
+              Reset time passed — click Refresh
+            </span>
+          </div>
+        </section>
+
+        <section id="seven-day-card" class="card" hidden>
+          <div class="card-header">
+            <span class="card-label">This week</span>
+            <span id="seven-day-pct" class="card-pct">0%</span>
+          </div>
+
+          <div
+            id="seven-day-progress"
+            class="progress-track"
+            role="progressbar"
+            aria-label="Weekly usage"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuenow="0"
+          >
+            <div id="seven-day-bar" class="progress-fill"></div>
+          </div>
+
+          <div class="card-meta">
+            <span id="seven-day-reset" class="reset-text"></span>
+            <span id="seven-day-stale" class="stale-note" hidden>
+              Reset time passed — click Refresh
+            </span>
+          </div>
+        </section>
+
+        <section id="extra-limits-section" class="card" hidden>
+          <div class="card-header">
+            <h2 class="section-title">Additional limits</h2>
+          </div>
+          <div id="extra-limits-list" class="stack-list"></div>
+        </section>
+
+        <section id="breakdown-section" class="card" hidden>
+          <div class="card-header">
+            <h2 class="section-title">This week by product</h2>
+            <span id="breakdown-asof" class="section-meta" hidden></span>
+          </div>
+          <div id="breakdown-list" class="breakdown-list"></div>
+        </section>
+
+        <section id="extra-usage-section" class="card" hidden>
+          <div class="card-header">
+            <span class="card-label">Extra usage</span>
+            <span id="extra-usage-amount" class="extra-usage-amount"></span>
+          </div>
+          <div
+            id="extra-usage-progress"
+            class="progress-track"
+            role="progressbar"
+            aria-label="Extra usage credits"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuenow="0"
+            hidden
+          >
+            <div id="extra-usage-bar" class="progress-fill"></div>
+          </div>
+          <div id="extra-usage-meta" class="card-meta" hidden>
+            <span id="extra-usage-pct-label" class="reset-text"></span>
+          </div>
+        </section>
+      </div>
+
+      <footer class="footer">
+        <span id="updated-at" class="footer-updated">Checking session…</span>
+        <span id="sync-source" class="footer-source" hidden></span>
+      </footer>
+    </main>
+
+    <script src="shared/parser.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>
